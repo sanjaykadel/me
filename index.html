@@ -14,12 +14,12 @@
       gtag('config', 'G-8DGG471XEM');
     </script>
 
-    <title>Sanjay Kadel | IT Officer & Full Stack Developer Nepal</title>
+    <title>Sanjay Kadel | IT Officer &amp; Full Stack Developer Nepal</title>
     <meta name="title" content="Sanjay Kadel | IT Officer & Full Stack Developer Nepal">
     <meta name="description" content="Official portfolio of Sanjay Kadel (संजय कडेल) — IT Officer at Benighat Rorang Rural Municipality Dhading and Full Stack Developer specialized in Python, Django, React, and web automation in Nepal.">
     <meta name="author" content="Sanjay Kadel">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#FAF6EF">
+    <meta name="theme-color" content="#FFF8E7">
 
     <meta name="geo.region" content="NP-DH">
     <meta name="geo.placename" content="Dhading, Nepal">
@@ -101,212 +101,615 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --paper: #FAF6EF;
+            /* One Piece / Grand Line Cartoon Palette */
+            --paper: #FFF8E7;
             --surface: #FFFFFF;
-            --ink: #1C2434;
-            --muted: #5A6273;
-            --line: #E7DFD1;
-            --crimson: #B4233C;
-            --crimson-dark: #8F1A2F;
-            --navy: #1E2A4A;
-            --sand: #F1EADD;
-            --serif: 'Space Grotesk', 'Tiro Devanagari Hindi', sans-serif;
-            --accent-font: 'Instrument Serif', 'Tiro Devanagari Hindi', Georgia, serif;
+            --ink: #171A21;
+            --muted: #4A4E5A;
+            --crimson: #E63946;
+            --crimson-dark: #B91C28;
+            --gold: #FFBE0B;
+            --ocean: #0077B6;
+            --ocean-dark: #023E8A;
+            --sky: #E0F4FF;
+            --sand: #FDECC8;
+            --green: #16A34A;
+            --display: 'Bangers', 'Mukta', cursive, sans-serif;
+            --head: 'Fredoka', 'Mukta', sans-serif;
             --mono: 'JetBrains Mono', 'Mukta', monospace;
             --sans: 'Inter', 'Mukta', system-ui, sans-serif;
+            --border: 3px solid var(--ink);
+            --shadow: 6px 6px 0 var(--ink);
+            --shadow-sm: 4px 4px 0 var(--ink);
             --radius: 16px;
         }
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-        body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: var(--sans);
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
         html[lang="ne"] body { font-family: 'Mukta', sans-serif; font-size: 1.05rem; }
         html[lang="en"] .ne, html[lang="ne"] .en { display: none !important; }
         img { max-width: 100%; display: block; }
         a { color: inherit; }
-        a:focus-visible, button:focus-visible { outline: 3px solid var(--crimson); outline-offset: 3px; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--ocean);
+            outline-offset: 3px;
+        }
 
-        .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-        .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 8px; z-index: 200; }
+        .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)); }
+        .skip {
+            position: absolute; left: 12px; top: -60px;
+            background: var(--ink); color: var(--gold);
+            padding: 8px 16px; border-radius: 8px; z-index: 300;
+            font-weight: 700; text-decoration: none;
+        }
         .skip:focus { top: 12px; }
 
-        /* Font accents */
-        h2, .hero h1 { letter-spacing: -.02em; }
-        html[lang="ne"] h1, html[lang="ne"] h2 { letter-spacing: 0; }
-        .hero h1 em { display: block; font: italic 400 .55em/1.3 var(--accent-font); color: var(--crimson); letter-spacing: 0; }
-        .eyebrow, .when, .chips li, .brand small { font-family: var(--mono); }
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed; top: 0; left: 0; height: 5px; width: 0%;
+            background: linear-gradient(90deg, var(--crimson), var(--gold), var(--ocean));
+            z-index: 250; pointer-events: none;
+            transition: width .08s linear;
+        }
 
         /* Header */
-        header { position: sticky; top: 0; z-index: 100; background: rgba(250, 246, 239, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--gold);
+            border-bottom: var(--border);
+        }
         .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+        .brand {
+            font-family: var(--display);
+            font-size: 1.9rem;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            color: var(--ink);
+            text-shadow: 2px 2px 0 #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
         .brand span { color: var(--crimson); }
-        .menu { display: flex; gap: 24px; list-style: none; }
-        .menu a { text-decoration: none; font-size: .93rem; font-weight: 500; color: var(--muted); }
-        .menu a:hover, .menu a.active { color: var(--crimson); }
-        .controls { display: flex; gap: 8px; }
-        .icon-btn { background: var(--surface); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: 600 .85rem var(--sans); cursor: pointer; }
-        .menu-toggle { display: none; }
+        .brand-hat {
+            width: 30px; height: 30px; border-radius: 50%;
+            background: var(--crimson); color: var(--gold);
+            border: 2.5px solid var(--ink);
+            display: inline-grid; place-items: center;
+            font-size: .9rem;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+        .menu { display: flex; gap: 14px; list-style: none; }
+        .menu a {
+            text-decoration: none; font-size: .92rem; font-weight: 700;
+            font-family: var(--head);
+            color: var(--ink);
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 2px solid transparent;
+            transition: transform .15s, background .15s, border-color .15s;
+        }
+        .menu a:hover, .menu a.active {
+            background: #fff;
+            border-color: var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            transform: translateY(-1px);
+        }
+        .controls { display: flex; gap: 8px; align-items: center; }
+        .icon-btn {
+            background: #fff; border: 2.5px solid var(--ink); color: var(--ink);
+            border-radius: 999px; padding: 6px 14px;
+            font: 700 .85rem var(--head); cursor: pointer;
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform .12s, box-shadow .12s;
+        }
+        .icon-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+        .icon-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+        .menu-toggle { display: none; min-width: 44px; min-height: 40px; }
 
-        /* Shared */
-        section { padding: 80px 0; }
-        .alt { background: var(--sand); }
-        .eyebrow { display: block; color: var(--crimson); font-weight: 600; font-size: .85rem; margin-bottom: 8px; }
-        h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
-        html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3 { line-height: 1.45; }
-        h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 32px; }
-        h3 { font-size: 1.2rem; margin-bottom: 8px; }
-        .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-        .grid { display: grid; gap: 20px; }
+        /* Shared Sections & Comic Styling */
+        main section { position: relative; overflow: hidden; isolation: isolate; padding: 80px 0; }
+        .alt {
+            background: var(--sand);
+            border-top: var(--border);
+            border-bottom: var(--border);
+        }
+        .ocean-alt {
+            background: var(--sky);
+            border-top: var(--border);
+            border-bottom: var(--border);
+        }
+        .eyebrow {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-weight: 700;
+            font-size: .8rem;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            transform: rotate(-1.5deg);
+        }
+        h1, h2, h3 { font-family: var(--head); line-height: 1.2; }
+        html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3 { line-height: 1.4; }
+        h2 {
+            font-family: var(--display);
+            font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+            letter-spacing: 1.5px;
+            margin-bottom: 32px;
+            color: var(--ink);
+            text-shadow: 3px 3px 0 #fff;
+        }
+        html[lang="ne"] h2 { font-family: 'Mukta', sans-serif; font-weight: 700; letter-spacing: 0; }
+        h3 { font-size: 1.25rem; margin-bottom: 8px; }
+
+        .card {
+            background: var(--surface);
+            border: var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .card:not(form):hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--ink);
+        }
+        .grid { display: grid; gap: 24px; }
         .cols-2 { grid-template-columns: repeat(2, 1fr); }
         .cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .cols-4 { grid-template-columns: repeat(4, 1fr); }
         .muted { color: var(--muted); }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 10px; border: 1px solid var(--ink); font: 600 .93rem var(--sans); text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-        .btn:hover { background: var(--ink); color: #fff; }
-        .btn-main { background: var(--crimson); border-color: var(--crimson); color: #fff; }
-        .btn-main:hover { background: var(--crimson-dark); border-color: var(--crimson-dark); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 24px; border-radius: 12px;
+            border: var(--border);
+            background: #fff; color: var(--ink);
+            font: 700 .95rem var(--head);
+            text-decoration: none; cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform .12s, box-shadow .12s, background .15s;
+        }
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+        .btn-main { background: var(--crimson); color: #fff; }
+        .btn-main:hover { background: var(--crimson-dark); }
+        .btn-ocean { background: var(--ocean); color: #fff; }
+        .btn-ocean:hover { background: var(--ocean-dark); }
+        .btn[disabled] { opacity: .65; cursor: not-allowed; transform: none; }
+
         .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-        .chips li { background: var(--sand); border: 1px solid var(--line); border-radius: 8px; padding: 3px 11px; font-size: .82rem; font-weight: 500; }
+        .chips li {
+            background: var(--gold);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 2px 10px;
+            font: 700 .78rem var(--mono);
+            color: var(--ink);
+        }
 
-        /* Hero */
-        #home { position: relative; overflow: hidden; }
+        /* Hero Section */
+        #home {
+            min-height: calc(100svh - 68px);
+            display: flex;
+            align-items: center;
+            padding-bottom: 135px;
+            background:
+                radial-gradient(rgba(0, 119, 182, .12) 1.6px, transparent 1.6px) 0 0 / 22px 22px,
+                linear-gradient(180deg, #E0F4FF 0%, var(--paper) 68%);
+        }
         #net { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: .35; pointer-events: none; }
-        #home .hero { position: relative; }
-        .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
-        .hero h1 { font-size: clamp(2.8rem, 7vw, 4.6rem); margin-bottom: 12px; }
-        .role { font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 16px; }
-        .hero p.bio { color: var(--muted); max-width: 580px; margin-bottom: 28px; }
-        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-        .portrait { aspect-ratio: 4 / 5; width: 100%; max-width: 380px; justify-self: center; border-radius: 200px 200px 16px 16px; overflow: hidden; background: var(--sand); border: 8px solid var(--surface); box-shadow: 16px 16px 0 var(--crimson); }
-        .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .sun {
+            position: absolute; z-index: -1; right: 7%; top: 7%;
+            width: clamp(72px, 10vw, 128px); aspect-ratio: 1; border-radius: 50%;
+            background: var(--gold);
+            border: var(--border);
+            box-shadow: 6px 6px 0 var(--crimson);
+            animation: bob 6s ease-in-out infinite;
+        }
+        @keyframes bob { 50% { transform: translateY(12px) rotate(4deg); } }
+        .waves {
+            position: absolute; left: 0; bottom: -2px; width: 100%;
+            height: clamp(80px, 14vw, 160px); pointer-events: none; z-index: 0;
+        }
+        .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+        .hero h1 {
+            font-family: var(--display);
+            font-size: clamp(3.1rem, 7.5vw, 5.2rem);
+            letter-spacing: 2px;
+            line-height: 1.05;
+            margin-bottom: 14px;
+            color: var(--ink);
+            text-shadow: 4px 4px 0 var(--gold), 6px 6px 0 var(--ink);
+        }
+        html[lang="ne"] .hero h1 { font-family: 'Mukta', sans-serif; font-weight: 700; letter-spacing: 0; text-shadow: 3px 3px 0 var(--gold); }
+        .role-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: var(--head); font-size: 1.05rem; font-weight: 700;
+            color: #fff; background: var(--ocean);
+            border: var(--border); box-shadow: 4px 4px 0 var(--ink);
+            padding: 6px 16px; border-radius: 10px;
+            margin-bottom: 18px;
+        }
+        .hero p.bio {
+            font-weight: 500;
+            color: var(--ink);
+            background: rgba(255,255,255,.88);
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 4px 4px 0 var(--ink);
+            max-width: 580px;
+            margin-bottom: 26px;
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
-        /* Experience */
-        .timeline { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
-        .timeline li { position: relative; padding: 0 0 32px 28px; }
-        .timeline li:last-child { padding-bottom: 0; }
-        .timeline li::before { content: ''; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3px solid var(--crimson); }
-        .alt .timeline li::before { background: var(--sand); }
-        .when { font-size: .85rem; font-weight: 600; color: var(--crimson); }
-
-        /* Cards */
-        .project { display: flex; flex-direction: column; gap: 6px; border-top: 4px solid var(--navy); }
-        .project .chips { margin-top: auto; padding-top: 14px; }
-        .tool { text-decoration: none; transition: transform .2s, border-color .2s; }
-        .tool:hover { transform: translateY(-3px); border-color: var(--crimson); }
-        .tool i { font-size: 1.5rem; color: var(--crimson); margin-bottom: 14px; }
-
-        /* AI cards */
-        .ai-card { border-color: var(--navy); box-shadow: 6px 6px 0 var(--navy); }
-        .ai-card i { font-size: 1.5rem; color: var(--crimson); margin-bottom: 14px; }
-
-        /* Quiz */
-        .quiz { background: var(--navy); color: #fff; border-radius: 24px; padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-        .quiz h2 { margin-bottom: 10px; }
-        .quiz p { color: #CBD2E6; max-width: 560px; }
-        .quiz .eyebrow { color: #FFB4BF; }
-
-        /* Contact */
-        .info { list-style: none; margin-top: 24px; }
-        .info li { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
-        .info i { color: var(--crimson); width: 20px; text-align: center; }
-        label { display: block; font-weight: 600; font-size: .88rem; margin-bottom: 16px; }
-        input, textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; font: 400 16px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
-        textarea { min-height: 130px; resize: vertical; }
-        input:focus, textarea:focus { outline: 2px solid var(--crimson); border-color: transparent; }
-
-        /* Footer */
-        footer { background: var(--ink); color: #C9CEDA; padding: 32px 0; font-size: .9rem; }
-        .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-        .social { display: flex; gap: 18px; font-size: 1.25rem; }
-        .social a:hover { color: #FFB4BF; }
-
-        @media (max-width: 900px) {
-            .menu-toggle { display: inline-block; }
-            .menu { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 20px 16px; }
-            .menu.open { display: flex; }
-            .menu a { display: block; padding: 10px 0; }
-            .hero { grid-template-columns: 1fr; gap: 44px; }
-            .portrait { max-width: 300px; }
-            .cols-3 { grid-template-columns: repeat(2, 1fr); }
+        /* ===== One Piece Wanted Poster Frame ===== */
+        .wanted-poster {
+            --rx: 0deg;
+            --ry: 0deg;
+            --mx: 50%;
+            --my: 50%;
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            justify-self: center;
+            padding: 18px 18px 14px;
+            color: #362211;
+            font-family: Georgia, "Times New Roman", serif;
+            text-align: center;
+            border: 3px solid #2b1b0e;
+            border-radius: 6px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .45), transparent 45%),
+                radial-gradient(circle at 82% 88%, rgba(112, 72, 32, .28), transparent 50%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(92, 58, 24, .03) 0px,
+                    rgba(92, 58, 24, .03) 1px,
+                    transparent 1px,
+                    transparent 3px
+                ),
+                linear-gradient(155deg, #f3e0b5 0%, #e5c687 55%, #d4ae6a 100%);
+            box-shadow:
+                inset 0 0 28px rgba(84, 49, 18, .45),
+                inset 0 0 0 6px rgba(243, 224, 181, .35),
+                8px 10px 0 var(--ink);
+            transform: perspective(900px) rotate(1.5deg) rotateX(var(--rx)) rotateY(var(--ry));
+            transition: transform .18s ease-out, box-shadow .2s ease;
+            cursor: pointer;
+        }
+        .wanted-poster::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 2px solid rgba(54, 34, 17, .55);
+            pointer-events: none;
+        }
+        .wanted-poster:hover {
+            box-shadow:
+                inset 0 0 28px rgba(84, 49, 18, .45),
+                inset 0 0 0 6px rgba(243, 224, 181, .35),
+                12px 14px 0 var(--crimson),
+                16px 18px 0 var(--ink);
+        }
+        .wp-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .28), transparent 55%);
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+        .wanted-poster:hover .wp-glare { opacity: 1; }
+        .wp-title {
+            font-size: clamp(2.8rem, 7vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: 5px;
+            line-height: .95;
+            transform: scaleY(1.12);
+            margin: 4px 0 10px;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, .35);
+        }
+        .wp-photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3.6;
+            border: 3px solid #2b1b0e;
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, .4);
+            overflow: hidden;
+            background: #c7a05e;
+        }
+        .wp-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            filter: sepia(.32) contrast(1.08) saturate(.92);
+            transition: filter .3s ease, transform .35s ease;
+        }
+        .wanted-poster:hover .wp-photo-frame img {
+            filter: sepia(.08) contrast(1.06) saturate(1.05);
+            transform: scale(1.03);
+        }
+        .wp-condition {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin: 10px 0 2px;
+            transform: scaleY(1.1);
+        }
+        .wp-name {
+            font-size: clamp(1.55rem, 4.2vw, 1.95rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            border-top: 2px solid rgba(54, 34, 17, .55);
+            border-bottom: 2px solid rgba(54, 34, 17, .55);
+            padding: 5px 0;
+            margin: 4px 0 8px;
+        }
+        .wp-bounty {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 3px;
+            font-family: "Times New Roman", Georgia, serif;
+            font-weight: 900;
+            font-size: clamp(1.55rem, 4.4vw, 1.95rem);
+            letter-spacing: .5px;
+            line-height: 1;
+            margin: 6px 0 10px;
+        }
+        .wp-berry {
+            font-size: 1.2em;
+            font-weight: 900;
+            margin-right: 2px;
+        }
+        .wp-dash { margin-left: 1px; }
+        .wp-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: left;
+            padding-top: 4px;
+        }
+        .wp-note {
+            font-family: var(--mono);
+            font-size: .56rem;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: .3px;
+            opacity: .85;
+        }
+        .wp-marine {
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            border: 2px solid #362211;
+            padding: 1px 6px;
+            line-height: 1.2;
         }
 
-        @media (max-width: 620px) {
-            section { padding: 56px 0; }
-            .cols-2, .cols-3 { grid-template-columns: 1fr; }
-            .quiz { padding: 30px 22px; }
-            .quiz .btn { width: 100%; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { transition: none !important; }
-        }
-
-        /* ===== Background graphics ===== */
-        main section { position: relative; overflow: hidden; isolation: isolate; }
-        #home { min-height: calc(100svh - 68px); display: flex; align-items: center; padding-bottom: 150px; }
-        #home::before, #ai::before, #skills::before, #tools::before, #contact::before {
-            content: ''; position: absolute; z-index: -1; width: min(520px, 90vw); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
-            background: radial-gradient(circle, rgba(180,35,60,.16), transparent 68%);
-        }
-        #home::before { top: -12%; right: -8%; }
-        #ai::before { top: -20%; left: -12%; }
-        #skills::before { bottom: -30%; right: -10%; background: radial-gradient(circle, rgba(30,42,74,.14), transparent 68%); }
-        #tools::before { top: 0; right: -15%; }
-        #contact::before { bottom: -25%; left: -10%; }
+        /* Halftone background pattern */
         #experience::after, #projects::after {
             content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-            background-image: radial-gradient(rgba(30,42,74,.18) 1.2px, transparent 1.2px); background-size: 26px 26px;
-            -webkit-mask-image: linear-gradient(120deg, transparent 45%, #000); mask-image: linear-gradient(120deg, transparent 45%, #000);
+            background-image: radial-gradient(rgba(23,26,33,.12) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            -webkit-mask-image: linear-gradient(120deg, transparent 40%, #000);
+            mask-image: linear-gradient(120deg, transparent 40%, #000);
         }
-        .mountains { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(90px, 18vw, 210px); pointer-events: none; }
-        .sun { position: absolute; z-index: -1; right: 6%; top: 8%; width: clamp(60px, 9vw, 120px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#F4B860, #E4572E); opacity: .35; animation: float 7s ease-in-out infinite; }
-        @keyframes float { 50% { transform: translateY(14px); } }
-        .quiz { position: relative; overflow: hidden; }
-        .quiz::after { content: '?'; position: absolute; right: 24%; top: 50%; transform: translateY(-50%) rotate(12deg); font: 700 17rem/1 var(--serif); color: rgba(255,255,255,.07); pointer-events: none; }
-        .quiz > * { position: relative; z-index: 1; }
 
-        /* ===== Polish ===== */
-        .card { transition: transform .25s, box-shadow .25s; }
-        .card:not(form):hover { transform: translateY(-4px); box-shadow: 0 16px 32px -16px rgba(30,42,74,.35); }
-        .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .6s, translate .6s, transform .25s, box-shadow .25s; }
+        /* Timeline */
+        .timeline { list-style: none; border-left: 4px solid var(--ink); margin-left: 10px; }
+        .timeline li { position: relative; padding: 0 0 28px 30px; }
+        .timeline li:last-child { padding-bottom: 0; }
+        .timeline li::before {
+            content: ''; position: absolute; left: -12px; top: 8px;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--gold); border: 3px solid var(--ink);
+        }
+        .when {
+            display: inline-block;
+            background: var(--crimson); color: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 6px; padding: 2px 10px;
+            font: 700 .78rem var(--mono);
+            margin-bottom: 8px;
+        }
+
+        /* Cards Icons */
+        .icon-badge {
+            width: 52px; height: 52px; border-radius: 12px;
+            background: var(--gold);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid; place-items: center;
+            font-size: 1.4rem; color: var(--ink);
+            margin-bottom: 14px;
+        }
+        .icon-badge.red { background: var(--crimson); color: #fff; }
+        .icon-badge.blue { background: var(--ocean); color: #fff; }
+
+        .project { display: flex; flex-direction: column; gap: 6px; border-top: 8px solid var(--ocean); }
+        .project .chips { margin-top: auto; padding-top: 14px; }
+        .tool {
+            text-decoration: none;
+            display: flex; flex-direction: column;
+            border-top: 8px solid var(--crimson);
+        }
+        .tool.new-tool { border-top-color: var(--gold); }
+        .tool-tag {
+            margin-top: auto; padding-top: 12px;
+            font: 700 .8rem var(--mono);
+            color: var(--ocean-dark);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        /* Quiz Banner */
+        .quiz {
+            background: var(--ocean);
+            color: #fff;
+            border: 4px solid var(--ink);
+            border-radius: 22px;
+            padding: 44px;
+            box-shadow: 10px 10px 0 var(--ink);
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 28px; flex-wrap: wrap;
+            position: relative; overflow: hidden;
+        }
+        .quiz::after {
+            content: '★'; position: absolute; right: 20%; top: 50%;
+            transform: translateY(-50%) rotate(15deg);
+            font-size: 15rem; color: rgba(255, 190, 11, .16);
+            pointer-events: none; line-height: 1;
+        }
+        .quiz > * { position: relative; z-index: 1; }
+        .quiz h2 { color: #fff; text-shadow: 3px 3px 0 var(--ink); margin-bottom: 8px; }
+        .quiz p { color: #E0F4FF; max-width: 540px; font-weight: 500; }
+
+        /* Contact & Form Status */
+        .info { list-style: none; margin-top: 20px; }
+        .info li {
+            display: flex; gap: 14px; align-items: center;
+            padding: 12px 14px; margin-bottom: 10px;
+            background: #fff; border: 2.5px solid var(--ink);
+            border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 600;
+        }
+        .info i { color: var(--crimson); width: 20px; text-align: center; font-size: 1.1rem; }
+        label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 16px; }
+        input, textarea {
+            display: block; width: 100%; margin-top: 6px; padding: 12px 14px;
+            font: 500 16px var(--sans); color: var(--ink);
+            background: var(--paper); border: 2.5px solid var(--ink); border-radius: 10px;
+            box-shadow: inset 2px 2px 0 rgba(0,0,0,.05);
+        }
+        textarea { min-height: 130px; resize: vertical; }
+        input:focus, textarea:focus { background: #fff; border-color: var(--ocean); outline: none; box-shadow: 0 0 0 3px rgba(0,119,182,.25); }
+
+        .form-status {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 2.5px solid var(--ink);
+            font-weight: 700;
+            font-size: .92rem;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+        .form-status.success { display: block; background: #DCFCE7; color: #14532D; }
+        .form-status.error { display: block; background: #FEE2E2; color: #7F1D1D; }
+
+        /* Footer */
+        footer {
+            background: var(--ink); color: #FFF8E7;
+            border-top: 4px solid var(--gold);
+            padding: 32px 0; font-size: .92rem;
+        }
+        .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .social { display: flex; gap: 14px; font-size: 1.2rem; }
+        .social a {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--gold); color: var(--ink);
+            border: 2px solid #000;
+            display: grid; place-items: center;
+            transition: transform .15s, background .15s;
+        }
+        .social a:hover { background: var(--crimson); color: #fff; transform: translateY(-3px); }
+
+        /* Back to top button */
+        .to-top {
+            position: fixed; right: 20px; bottom: 20px; z-index: 150;
+            width: 46px; height: 46px; border-radius: 12px;
+            background: var(--gold); color: var(--ink);
+            border: 3px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-size: 1.1rem; cursor: pointer;
+            display: grid; place-items: center;
+            opacity: 0; pointer-events: none; transform: translateY(12px);
+            transition: opacity .2s, transform .2s;
+        }
+        .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .to-top:hover { background: var(--crimson); color: #fff; }
+
+        /* Scroll reveal */
+        .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .55s ease, translate .55s ease, transform .2s, box-shadow .2s; }
         .js .reveal.in { opacity: 1; translate: 0 0; }
         h1, h2, h3, p, a { overflow-wrap: anywhere; }
         .wrap > * { min-width: 0; }
-        .wrap { padding-inline: max(20px, env(safe-area-inset-left)); }
 
-        /* ===== Responsive ===== */
+        /* Responsive Breakpoints */
+        @media (max-width: 980px) {
+            .cols-4 { grid-template-columns: repeat(2, 1fr); }
+        }
         @media (max-width: 900px) {
-            .menu { max-height: calc(100svh - 68px); overflow-y: auto; }
-            .menu-toggle { min-width: 44px; min-height: 40px; }
-            .hero { text-align: center; }
+            .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+            .menu {
+                display: none; position: absolute; top: 68px; left: 0; right: 0;
+                flex-direction: column; gap: 6px;
+                background: var(--gold);
+                border-bottom: var(--border);
+                padding: 12px 20px 18px;
+                max-height: calc(100svh - 68px); overflow-y: auto;
+                box-shadow: 0 8px 0 rgba(0,0,0,.15);
+            }
+            .menu.open { display: flex; }
+            .menu a { display: block; padding: 10px 14px; background: rgba(255,255,255,.65); border-color: var(--ink); }
+            .hero { grid-template-columns: 1fr; gap: 40px; text-align: center; }
             .hero p.bio { margin-inline: auto; }
             .actions { justify-content: center; }
+            .wanted-poster { max-width: 300px; transform: none; }
+            .cols-3 { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 620px) {
-            #home { min-height: 0; padding-bottom: 120px; }
+            main section { padding: 56px 0; }
+            #home { min-height: 0; padding-bottom: 100px; }
+            .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
             .actions .btn { flex: 1 1 100%; }
+            .quiz { padding: 28px 20px; }
+            .quiz .btn { width: 100%; }
+            .quiz::after { right: -10px; top: 20%; font-size: 9rem; }
             .sun { top: 2%; right: 4%; }
-            .quiz::after { right: -4px; top: 30%; font-size: 10rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .sun { animation: none; }
+            html { scroll-behavior: auto; }
+            * { transition: none !important; animation: none !important; }
             .js .reveal { opacity: 1; translate: 0 0; }
         }
     </style>
 </head>
 <body>
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
     <a href="#main" class="skip">Skip to content</a>
 
     <!-- ========== HEADER ========== -->
     <header>
         <div class="wrap bar">
-            <a href="/" class="brand">Sanjay <span>Kadel</span></a>
+            <a href="/" class="brand">
+                <span class="brand-hat" aria-hidden="true"><i class="fas fa-anchor"></i></span>
+                Sanjay <span>Kadel</span>
+            </a>
             <nav aria-label="Main">
                 <ul class="menu" id="menu">
                     <li><a href="#ai"><span class="en">AI</span><span class="ne">AI</span></a></li>
@@ -330,29 +733,50 @@
         <!-- ========== HERO ========== -->
         <section id="home">
             <div class="sun" aria-hidden="true"></div>
-            <svg class="mountains" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-                <path fill="#1E2A4A" opacity=".12" d="M0 150 180 60 300 120 470 20 640 130 820 50 1000 140 1180 40 1320 110 1440 70V220H0Z"/>
-                <path fill="#1E2A4A" opacity=".22" d="M0 190 210 110 380 170 590 80 760 175 960 105 1130 180 1300 100 1440 160V220H0Z"/>
-                <path fill="#F1EADD" d="M0 205 260 170 520 208 800 165 1090 210 1300 180 1440 200V220H0Z"/>
+            <svg class="waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#0077B6" stroke="#171A21" stroke-width="4" d="M0 70 Q 120 20 240 70 T 480 70 T 720 70 T 960 70 T 1200 70 T 1440 70 V 170 H 0 Z"/>
+                <path fill="#023E8A" opacity=".35" d="M0 105 Q 160 65 320 105 T 640 105 T 960 105 T 1280 105 T 1440 105 V 170 H 0 Z"/>
+                <path fill="#FDECC8" stroke="#171A21" stroke-width="3" d="M0 132 Q 180 105 360 132 T 720 132 T 1080 132 T 1440 132 V 170 H 0 Z"/>
             </svg>
             <canvas id="net" aria-hidden="true"></canvas>
             <div class="wrap hero">
                 <div>
-                    <span class="eyebrow"><span class="en">Namaste, I am</span><span class="ne">नमस्ते, म</span></span>
-                    <h1><span class="en">Sanjay Kadel <em><em></span><span class="ne">संजय कडेल <em></em></span></h1>
-                    <p class="role">
+                    <span class="eyebrow"><span class="en">Ahoy! Namaste, I am</span><span class="ne">नमस्ते, म</span></span>
+                    <h1>
+                        <span class="en">Sanjay Kadel</span>
+                        <span class="ne">संजय कडेल</span>
+                    </h1>
+                    <p class="role-badge">
+                        <i class="fas fa-compass" aria-hidden="true"></i>
                         <span class="en">IT Officer &amp; Full Stack Developer</span>
                         <span class="ne">सूचना प्रविधि अधिकृत तथा फुल स्ट्याक डेभलपर</span>
                     </p>
                     <p class="bio en">BSc CSIT graduate from Tribhuvan University, currently serving as IT Officer at Benighat Rorang Rural Municipality, Dhading. I build automated workflows, Python backends, React applications and resilient digital government infrastructure.</p>
                     <p class="bio ne">त्रिभुवन विश्वविद्यालयबाट बिएससी सीएसआईटी स्नातक, हाल बेनीघाट रोराङ गाउँपालिका धादिङमा सूचना प्रविधि अधिकृत। म पाइथन, ड्जान्गो, रियाक्ट, तथा सरकारी डिजिटल प्रणाली निर्माणमा समर्पित छु।</p>
                     <div class="actions">
-                        <a href="#projects" class="btn btn-main"><span class="en">View projects</span><span class="ne">परियोजना हेर्नुहोस्</span></a>
-                        <a href="#contact" class="btn"><span class="en">Contact me</span><span class="ne">सम्पर्क गर्नुहोस्</span></a>
+                        <a href="#projects" class="btn btn-main"><i class="fas fa-map"></i> <span class="en">View projects</span><span class="ne">परियोजना हेर्नुहोस्</span></a>
+                        <a href="#tools" class="btn btn-ocean"><i class="fas fa-toolbox"></i> <span class="en">Explore tools</span><span class="ne">उपकरण हेर्नुहोस्</span></a>
+                        <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> <span class="en">Contact me</span><span class="ne">सम्पर्क गर्नुहोस्</span></a>
                     </div>
                 </div>
-                <div class="portrait">
-                    <img src="/img/profile.JPG" alt="Sanjay Kadel, IT Officer in Nepal" width="400" height="500">
+
+                <!-- One Piece Wanted Poster Frame -->
+                <div class="wanted-poster" id="wantedPoster" role="img" aria-label="One Piece style wanted poster for Sanjay Kadel with a bounty of 3,000,000,000 Berries">
+                    <div class="wp-glare" aria-hidden="true"></div>
+                    <div class="wp-title">WANTED</div>
+                    <div class="wp-photo-frame">
+                        <img src="/img/profile.JPG" alt="Sanjay Kadel, IT Officer in Nepal" width="400" height="440">
+                    </div>
+                    <div class="wp-condition">DEAD OR ALIVE</div>
+                    <div class="wp-name">SANJAY KADEL</div>
+                    <div class="wp-bounty">
+                        <span class="wp-berry" aria-hidden="true">฿</span>
+                        <span class="wp-amount" id="bountyCount" data-target="3000000000">3,000,000,000</span><span class="wp-dash">-</span>
+                    </div>
+                    <div class="wp-footer">
+                        <p class="wp-note">THIS PERSON IS WANTED FOR<br>PYTHON, DJANGO &amp; GOVTECH</p>
+                        <span class="wp-marine">MARINE</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -363,18 +787,18 @@
                 <span class="eyebrow">&gt; ai_toolkit</span>
                 <h2><span class="en">AI Skills</span><span class="ne">AI सीप</span></h2>
                 <div class="grid cols-3">
-                    <div class="card ai-card">
-                        <i class="fas fa-comments"></i>
+                    <div class="card">
+                        <div class="icon-badge"><i class="fas fa-comments"></i></div>
                         <h3><span class="en">Prompt engineering</span><span class="ne">प्रम्प्ट इन्जिनियरिङ</span></h3>
                         <p class="muted"><span class="en">Writing clear, testable prompts that give reliable results.</span><span class="ne">भरपर्दो नतिजा दिने स्पष्ट प्रम्प्ट लेखन।</span></p>
                     </div>
-                    <div class="card ai-card">
-                        <i class="fas fa-code"></i>
+                    <div class="card">
+                        <div class="icon-badge red"><i class="fas fa-code"></i></div>
                         <h3><span class="en">AI-assisted development</span><span class="ne">AI-सहयोगी विकास</span></h3>
                         <p class="muted"><span class="en">Using AI coding assistants to build, review and debug faster.</span><span class="ne">छिटो निर्माण, समीक्षा र डिबगका लागि AI कोडिङ सहायकको प्रयोग।</span></p>
                     </div>
-                    <div class="card ai-card">
-                        <i class="fas fa-gears"></i>
+                    <div class="card">
+                        <div class="icon-badge blue"><i class="fas fa-gears"></i></div>
                         <h3><span class="en">Intelligent automation</span><span class="ne">बुद्धिमान स्वचालन</span></h3>
                         <p class="muted"><span class="en">Connecting language models with Python scripts and APIs to cut repetitive work.</span><span class="ne">दोहोरिने काम घटाउन भाषा मोडेललाई पाइथन र API सँग जोड्ने।</span></p>
                     </div>
@@ -385,7 +809,7 @@
         <!-- ========== EXPERIENCE ========== -->
         <section id="experience" class="alt">
             <div class="wrap">
-                <span class="eyebrow"><span class="en">Career</span><span class="ne">करियर</span></span>
+                <span class="eyebrow"><span class="en">Voyage Log</span><span class="ne">करियर</span></span>
                 <h2><span class="en">Experience</span><span class="ne">अनुभव</span></h2>
                 <ol class="timeline">
                     <li>
@@ -417,14 +841,17 @@
                 <h2><span class="en">Skills</span><span class="ne">सीप</span></h2>
                 <div class="grid cols-3">
                     <div class="card">
+                        <div class="icon-badge blue"><i class="fas fa-server"></i></div>
                         <h3><span class="en">Backend</span><span class="ne">ब्याकइन्ड</span></h3>
                         <ul class="chips"><li>Python</li><li>Django</li><li>Flask</li><li>FastAPI</li><li>REST API</li><li>GraphQL</li></ul>
                     </div>
                     <div class="card">
+                        <div class="icon-badge red"><i class="fas fa-laptop-code"></i></div>
                         <h3><span class="en">Frontend</span><span class="ne">फ्रन्टइन्ड</span></h3>
                         <ul class="chips"><li>React</li><li>Next.js</li></ul>
                     </div>
                     <div class="card">
+                        <div class="icon-badge"><i class="fas fa-robot"></i></div>
                         <h3><span class="en">Automation &amp; tooling</span><span class="ne">स्वचालन तथा उपकरण</span></h3>
                         <ul class="chips"><li>Selenium</li><li>Web scraping</li><li>Git</li><li>Networking</li></ul>
                     </div>
@@ -433,9 +860,9 @@
         </section>
 
         <!-- ========== PROJECTS ========== -->
-        <section id="projects" class="alt">
+        <section id="projects" class="ocean-alt">
             <div class="wrap">
-                <span class="eyebrow"><span class="en">Selected work</span><span class="ne">छानिएका कामहरू</span></span>
+                <span class="eyebrow"><span class="en">Treasure Chest</span><span class="ne">छानिएका कामहरू</span></span>
                 <h2><span class="en">Projects</span><span class="ne">परियोजनाहरू</span></h2>
                 <div class="grid cols-3">
                     <article class="card project">
@@ -483,21 +910,30 @@
             <div class="wrap">
                 <span class="eyebrow"><span class="en">Free to use</span><span class="ne">निःशुल्क</span></span>
                 <h2><span class="en">Online Tools</span><span class="ne">अनलाइन उपकरण</span></h2>
-                <div class="grid cols-3">
+                <div class="grid cols-4">
                     <a class="card tool" href="preeti-to-unicode.html">
-                        <i class="fas fa-keyboard"></i>
+                        <div class="icon-badge red"><i class="fas fa-keyboard"></i></div>
                         <h3><span class="en">Preeti Converter</span><span class="ne">प्रीति कन्भर्टर</span></h3>
-                        <p class="muted"><span class="en">Convert Preeti text to Unicode.</span><span class="ne">प्रीति टेक्स्टलाई युनिकोडमा बदल्नुहोस्।</span></p>
+                        <p class="muted"><span class="en">Convert Preeti text to Unicode and back.</span><span class="ne">प्रीति टेक्स्टलाई युनिकोडमा बदल्नुहोस्।</span></p>
+                        <span class="tool-tag"><span class="en">Open Tool</span><span class="ne">खोल्नुहोस्</span> <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <a class="card tool new-tool" href="bs2ad.html">
+                        <div class="icon-badge"><i class="fas fa-calendar-days"></i></div>
+                        <h3><span class="en">BS ↔ AD Converter</span><span class="ne">वि.सं. ↔ इ.सं. कन्भर्टर</span></h3>
+                        <p class="muted"><span class="en">Convert Nepali BS and English AD dates accurately.</span><span class="ne">नेपाली (BS) र अङ्ग्रेजी (AD) मिति रूपान्तरण गर्नुहोस्।</span></p>
+                        <span class="tool-tag"><span class="en">Open Tool</span><span class="ne">खोल्नुहोस्</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                     <a class="card tool" href="pdftool.html">
-                        <i class="fas fa-file-pdf"></i>
+                        <div class="icon-badge blue"><i class="fas fa-file-pdf"></i></div>
                         <h3><span class="en">PDF Editor</span><span class="ne">PDF सम्पादक</span></h3>
-                        <p class="muted"><span class="en">Edit PDF files in your browser.</span><span class="ne">ब्राउजरमै PDF फाइल सम्पादन गर्नुहोस्।</span></p>
+                        <p class="muted"><span class="en">Edit PDF files right in your browser.</span><span class="ne">ब्राउजरमै PDF फाइल सम्पादन गर्नुहोस्।</span></p>
+                        <span class="tool-tag"><span class="en">Open Tool</span><span class="ne">खोल्नुहोस्</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                     <a class="card tool" href="time.html">
-                        <i class="fas fa-clock"></i>
+                        <div class="icon-badge"><i class="fas fa-clock"></i></div>
                         <h3><span class="en">Time</span><span class="ne">समय</span></h3>
-                        <p class="muted"><span class="en">Open the time page.</span><span class="ne">समय पृष्ठ खोल्नुहोस्।</span></p>
+                        <p class="muted"><span class="en">Open the live time page.</span><span class="ne">समय पृष्ठ खोल्नुहोस्।</span></p>
+                        <span class="tool-tag"><span class="en">Open Tool</span><span class="ne">खोल्नुहोस्</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
             </div>
@@ -508,11 +944,10 @@
             <div class="wrap">
                 <div class="quiz">
                     <div>
-                        <span class="eyebrow"><span class="en">New</span><span class="ne">नयाँ</span></span>
+                        <span class="eyebrow"><span class="en">New Quest</span><span class="ne">नयाँ</span></span>
                         <h2><span class="en">Test your knowledge</span><span class="ne">आफ्नो ज्ञान जाँच्नुहोस्</span></h2>
                         <p><span class="en">Take the quiz and see how many you can get right.</span><span class="ne">क्विज खेल्नुहोस् र कति सही मिलाउन सक्नुहुन्छ हेर्नुहोस्।</span></p>
                     </div>
-                    <!-- ADD YOUR QUIZ LINK HERE: replace quiz.html -->
                     <a href="quiz.html" class="btn btn-main"><span class="en">Start quiz</span><span class="ne">क्विज सुरु गर्नुहोस्</span> <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
@@ -520,9 +955,9 @@
 
         <!-- ========== CONTACT ========== -->
         <section id="contact" class="alt">
-            <div class="wrap grid cols-2" style="gap:40px;">
+            <div class="wrap grid cols-2" style="gap:40px; align-items:start;">
                 <div>
-                    <span class="eyebrow"><span class="en">Get in touch</span><span class="ne">सम्पर्कमा रहनुहोस्</span></span>
+                    <span class="eyebrow"><span class="en">Send a Den Den Mushi</span><span class="ne">सम्पर्कमा रहनुहोस्</span></span>
                     <h2 style="margin-bottom:16px;"><span class="en">Contact</span><span class="ne">सम्पर्क</span></h2>
                     <p class="muted en">Reach out for technical consulting, government digital initiatives, Python and React projects, or collaboration.</p>
                     <p class="muted ne">प्राविधिक परामर्श, सरकारी डिजिटल प्रणाली, वा सफ्टवेयर विकासका लागि सम्पर्क गर्नुहोस्।</p>
@@ -532,18 +967,24 @@
                         <li><i class="fas fa-location-dot"></i><span>Benighat Rorang, Dhading, Nepal</span></li>
                     </ul>
                 </div>
-                <form class="card" action="https://formspree.io/f/mrgnnzln" method="POST">
+                <form class="card" id="contactForm" action="https://formspree.io/f/mrgnnzln" method="POST">
                     <label><span class="en">Your email</span><span class="ne">तपाईंको इमेल</span>
-                        <input type="email" name="email" required autocomplete="email">
+                        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
                     </label>
                     <label><span class="en">Your message</span><span class="ne">तपाईंको सन्देश</span>
-                        <textarea name="message" required></textarea>
+                        <textarea name="message" required placeholder="Write your message..."></textarea>
                     </label>
-                    <button type="submit" class="btn btn-main" style="width:100%;"><span class="en">Send message</span><span class="ne">सन्देश पठाउनुहोस्</span></button>
+                    <button type="submit" class="btn btn-main" id="submitBtn" style="width:100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="en">Send message</span><span class="ne">सन्देश पठाउनुहोस्</span>
+                    </button>
+                    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
                 </form>
             </div>
         </section>
     </main>
+
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <!-- ========== FOOTER ========== -->
     <footer>
@@ -559,84 +1000,229 @@
     </footer>
 
     <script>
-        // Language toggle
-        const langBtn = document.getElementById('langBtn');
-        function setLanguage(lang) {
-            document.documentElement.lang = lang;
-            langBtn.textContent = lang === 'en' ? 'नेपाली' : 'English';
-            try { localStorage.setItem('preferredLanguage', lang); } catch (e) {}
-        }
-        langBtn.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'ne' : 'en'));
-        try { if (localStorage.getItem('preferredLanguage') === 'ne') setLanguage('ne'); } catch (e) {}
+        (function () {
+            'use strict';
 
-        // Mobile menu
-        const menu = document.getElementById('menu');
-        const menuBtn = document.getElementById('menuBtn');
-        function setMenu(open) {
-            menu.classList.toggle('open', open);
-            menuBtn.setAttribute('aria-expanded', open);
-        }
-        menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-        menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+            // Language toggle
+            const langBtn = document.getElementById('langBtn');
+            function setLanguage(lang) {
+                document.documentElement.lang = lang;
+                langBtn.textContent = lang === 'en' ? 'नेपाली' : 'English';
+                try { localStorage.setItem('preferredLanguage', lang); } catch (e) {}
+            }
+            langBtn.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'ne' : 'en'));
+            try { if (localStorage.getItem('preferredLanguage') === 'ne') setLanguage('ne'); } catch (e) {}
 
-        // Highlight the current section in the menu
-        const links = menu.querySelectorAll('a');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+            // Responsive mobile menu (click toggle, Escape key, outside click)
+            const menu = document.getElementById('menu');
+            const menuBtn = document.getElementById('menuBtn');
+            function setMenu(open) {
+                menu.classList.toggle('open', open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+                menuBtn.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+            }
+            menuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setMenu(!menu.classList.contains('open'));
             });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        document.querySelectorAll('main section[id]').forEach(s => observer.observe(s));
+            menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+            document.addEventListener('click', (e) => {
+                if (menu.classList.contains('open') && !e.target.closest('header')) setMenu(false);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menu.classList.contains('open')) {
+                    setMenu(false);
+                    menuBtn.focus();
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 900 && menu.classList.contains('open')) setMenu(false);
+            });
 
-        // Animated neural-network background
-        const canvas = document.getElementById('net');
-        const ctx = canvas.getContext('2d');
-        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let nodes = [];
-        function resize() {
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
-            nodes = Array.from({ length: Math.min(60, Math.floor(canvas.width / 22)) }, () => ({
-                x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-                vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
-            }));
-            draw();
-        }
-        function draw() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#B4233C';
-            nodes.forEach((a, i) => {
-                ctx.beginPath(); ctx.arc(a.x, a.y, 2.5, 0, Math.PI * 2); ctx.fill();
-                nodes.slice(i + 1).forEach(b => {
-                    const d = Math.hypot(a.x - b.x, a.y - b.y);
-                    if (d < 130) {
-                        ctx.strokeStyle = `rgba(30,42,74,${1 - d / 130})`;
-                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            // Scroll progress bar & Back-to-top button
+            const progressBar = document.getElementById('progressBar');
+            const toTop = document.getElementById('toTop');
+            function onScroll() {
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+                progressBar.style.width = pct + '%';
+                toTop.classList.toggle('show', window.scrollY > 420);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+            toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // Highlight current section in nav & scroll reveal
+            const links = menu.querySelectorAll('a');
+            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+                    });
+                }, { rootMargin: '-45% 0px -50% 0px' });
+                document.querySelectorAll('main section[id]').forEach((s) => observer.observe(s));
+
+                const reveal = new IntersectionObserver((entries) => entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in');
+                        reveal.unobserve(e.target);
+                    }
+                }), { threshold: 0.1 });
+                document.querySelectorAll('.card, .timeline li, .quiz').forEach((el) => {
+                    el.classList.add('reveal');
+                    reveal.observe(el);
+                });
+            }
+
+            // One Piece Wanted Poster: 3D tilt + glare + bounty count-up
+            const poster = document.getElementById('wantedPoster');
+            const bountyEl = document.getElementById('bountyCount');
+            if (poster && !reducedMotion) {
+                poster.addEventListener('pointermove', (e) => {
+                    const rect = poster.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width;
+                    const y = (e.clientY - rect.top) / rect.height;
+                    poster.style.setProperty('--rx', `${(0.5 - y) * 14}deg`);
+                    poster.style.setProperty('--ry', `${(x - 0.5) * 14}deg`);
+                    poster.style.setProperty('--mx', `${x * 100}%`);
+                    poster.style.setProperty('--my', `${y * 100}%`);
+                });
+                poster.addEventListener('pointerleave', () => {
+                    poster.style.setProperty('--rx', '0deg');
+                    poster.style.setProperty('--ry', '0deg');
+                });
+            }
+            if (bountyEl && !reducedMotion) {
+                const target = Number(bountyEl.dataset.target || 3000000000);
+                const duration = 1200;
+                let started = false;
+
+                const runCount = () => {
+                    if (started) return;
+                    started = true;
+                    const startTime = performance.now();
+                    function tick(now) {
+                        const p = Math.min(1, (now - startTime) / duration);
+                        const eased = 1 - Math.pow(1 - p, 3);
+                        bountyEl.textContent = Math.floor(target * eased).toLocaleString('en-US');
+                        if (p < 1) requestAnimationFrame(tick);
+                        else bountyEl.textContent = target.toLocaleString('en-US');
+                    }
+                    requestAnimationFrame(tick);
+                };
+
+                if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver((entries) => {
+                        if (entries[0].isIntersecting) { runCount(); io.disconnect(); }
+                    }, { threshold: 0.35 });
+                    io.observe(poster);
+                } else {
+                    runCount();
+                }
+            }
+
+            // AJAX Contact Form (submits to Formspree WITHOUT redirecting)
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const formStatus = document.getElementById('formStatus');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const isNe = document.documentElement.lang === 'ne';
+                    const origHtml = submitBtn.innerHTML;
+
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = isNe
+                        ? '<i class="fas fa-spinner fa-spin"></i> पठाउँदै...'
+                        : '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    formStatus.className = 'form-status';
+                    formStatus.textContent = '';
+
+                    try {
+                        const res = await fetch(contactForm.action, {
+                            method: 'POST',
+                            body: new FormData(contactForm),
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        if (res.ok) {
+                            formStatus.className = 'form-status success';
+                            formStatus.textContent = isNe
+                                ? 'धन्यवाद! तपाईंको सन्देश सफलतापूर्वक पठाइयो।'
+                                : 'Thanks! Your message has been sent successfully.';
+                            contactForm.reset();
+                        } else {
+                            const data = await res.json().catch(() => ({}));
+                            formStatus.className = 'form-status error';
+                            formStatus.textContent = (data.errors && data.errors.length)
+                                ? data.errors.map((err) => err.message).join(', ')
+                                : (isNe ? 'माफ गर्नुहोस्, सन्देश पठाउन समस्या आयो। पुनः प्रयास गर्नुहोस्।' : 'Oops! There was a problem sending your message. Please try again.');
+                        }
+                    } catch (err) {
+                        formStatus.className = 'form-status error';
+                        formStatus.textContent = isNe
+                            ? 'नेटवर्क समस्या देखियो। कृपया इन्टरनेट जडान जाँचेर पुनः प्रयास गर्नुहोस्।'
+                            : 'Network error. Please check your connection and try again.';
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = origHtml;
                     }
                 });
-            });
-        }
-        function animate() {
-            nodes.forEach(n => {
-                n.x += n.vx; n.y += n.vy;
-                if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-                if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
-            });
-            draw();
-            requestAnimationFrame(animate);
-        }
-        addEventListener('resize', resize);
-        resize();
-        if (!still) animate();
+            }
 
-        // Reveal content on scroll
-        const reveal = new IntersectionObserver(entries => entries.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
-        }), { threshold: .12 });
-        document.querySelectorAll('.card, .timeline li, .quiz').forEach(el => { el.classList.add('reveal'); reveal.observe(el); });
+            // Animated subtle background dots/lines
+            const canvas = document.getElementById('net');
+            if (canvas && canvas.getContext) {
+                const ctx = canvas.getContext('2d');
+                let nodes = [];
+                function resize() {
+                    canvas.width = canvas.offsetWidth;
+                    canvas.height = canvas.offsetHeight;
+                    nodes = Array.from({ length: Math.min(48, Math.floor(canvas.width / 26)) }, () => ({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35
+                    }));
+                    draw();
+                }
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = '#E63946';
+                    nodes.forEach((a, i) => {
+                        ctx.beginPath();
+                        ctx.arc(a.x, a.y, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        for (let j = i + 1; j < nodes.length; j++) {
+                            const b = nodes[j];
+                            const d = Math.hypot(a.x - b.x, a.y - b.y);
+                            if (d < 120) {
+                                ctx.strokeStyle = `rgba(2, 62, 138, ${1 - d / 120})`;
+                                ctx.beginPath();
+                                ctx.moveTo(a.x, a.y);
+                                ctx.lineTo(b.x, b.y);
+                                ctx.stroke();
+                            }
+                        }
+                    });
+                }
+                function animate() {
+                    nodes.forEach((n) => {
+                        n.x += n.vx; n.y += n.vy;
+                        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+                        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+                    });
+                    draw();
+                    requestAnimationFrame(animate);
+                }
+                window.addEventListener('resize', resize);
+                resize();
+                if (!reducedMotion) animate();
+            }
 
-        document.getElementById('year').textContent = new Date().getFullYear();
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
     </script>
 </body>
 </html>
